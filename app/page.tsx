@@ -49,12 +49,12 @@ export default function HomePage() {
             <Link
               href={`/research/${slugify(featured.title)}/`}
               data-cursor="Read"
-              className="group grid gap-8 md:grid-cols-12"
+              className="group grid gap-8 lg:grid-cols-12"
             >
-              <span className="font-serif text-8xl italic leading-none text-accent md:col-span-3 md:text-[10rem]">
+              <span className="font-serif text-8xl italic leading-none text-accent lg:col-span-3 xl:text-[10rem]">
                 {featured.year}
               </span>
-              <div className="md:col-span-8 md:col-start-5">
+              <div className="lg:col-span-8 lg:col-start-5">
                 <p className="label">
                   {featured.venue}
                   {featured.status && <StatusBadge status={featured.status} />}
@@ -76,9 +76,9 @@ export default function HomePage() {
         <section className="mx-auto max-w-site px-6 pt-32 md:px-12 md:pt-48">
           <SectionHead index={nextIndex()} title="Talks and notes" href="/notes/" cta="All notes" />
           <Reveal>
-            <Link href="/notes/" data-cursor="Open" className="group grid gap-8 md:grid-cols-12">
-              <span className="label md:col-span-3">{talk.field}</span>
-              <div className="md:col-span-8 md:col-start-5">
+            <Link href="/notes/" data-cursor="Open" className="group grid gap-8 lg:grid-cols-12">
+              <span className="label lg:col-span-3">{talk.field}</span>
+              <div className="lg:col-span-8 lg:col-start-5">
                 <h3 className="text-4xl font-medium leading-[1.02] tracking-[-0.035em] transition-colors duration-500 group-hover:text-accent md:text-6xl">
                   {talk.title}
                 </h3>

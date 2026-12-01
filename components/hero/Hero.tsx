@@ -47,20 +47,20 @@ export default function Hero() {
         )
       )}
 
-      <div className="pointer-events-none relative mx-auto grid w-full max-w-site grid-cols-2 items-end gap-6 md:grid-cols-12">
-        <div className="col-span-2 md:col-span-5">
+      <div className="pointer-events-none relative mx-auto grid w-full max-w-site grid-cols-2 items-end gap-6 lg:grid-cols-12">
+        <div className="col-span-2 lg:col-span-5">
           <p className="label mb-3">{about.name} ({about.location})</p>
           <SplitText
             text={about.tagline}
             as="p"
             trigger="mount"
             delay={0.6}
-            className="font-serif text-4xl italic leading-[1.05] lg:text-6xl"
+            className="font-serif text-4xl italic leading-[1.05] md:text-5xl xl:text-6xl"
           />
         </div>
         {current.length > 0 && (
           <motion.div
-            className="md:col-span-3 md:col-start-7"
+            className="lg:col-span-3 lg:col-start-7"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: EASE, delay: 0.9 }}
@@ -76,7 +76,7 @@ export default function Hero() {
           </motion.div>
         )}
         <motion.div
-          className="flex items-center justify-end gap-3 text-[13px] md:col-span-3 md:col-start-10"
+          className="flex items-center justify-end gap-3 text-[13px] lg:col-span-3 lg:col-start-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.1 }}

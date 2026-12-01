@@ -101,6 +101,24 @@ export default function Header() {
                 </li>
               ))}
             </ul>
+            <motion.div
+              className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-[14px]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+            >
+              <a href={`mailto:${about.email}`} className="link-u">
+                {about.email}
+              </a>
+              <span className="flex gap-4">
+                {about.social.map((s) => (
+                  <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="link-u">
+                    {s.label} ↗
+                  </a>
+                ))}
+              </span>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

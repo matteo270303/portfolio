@@ -47,7 +47,7 @@ function sampleText(text: string, width: number, height: number): Float32Array {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#000';
-  ctx.fillText(text, width / 2, height * (width < 768 ? 0.36 : 0.4));
+  ctx.fillText(text, width / 2, height * (width < 768 ? 0.3 : 0.4));
 
   const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
   const pts: number[] = [];

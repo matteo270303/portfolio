@@ -123,7 +123,28 @@ export function StatusBadge({ status }: { status: string }) {
   );
 }
 
-/** Native browser PDF viewer (works with static export). */
+/**
+ * Native browser PDF viewer (works with static export). Phones and small
+ * tablets can't scroll embedded PDFs reliably, so below `md` the viewer is
+ * replaced by a card that opens the file full screen.
+ */
 export function PdfFrame({ src, title, className = 'h-[80vh]' }: { src: string; title: string; className?: string }) {
-  return <iframe title={title} src={`${asset(src)}#view=FitH`} className={`w-full border border-line bg-white ${className}`} />;
+  const url = asset(src);
+  return (
+    <>
+      <iframe title={title} src={`${url}#view=FitH`} className={`hidden w-full border border-line bg-white md:block ${className}`} />
+      <a
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        className="group flex min-h-[180px] flex-col justify-between border border-ink p-6 transition-colors duration-500 active:bg-ink active:text-paper md:hidden"
+      >
+        <span className="label">PDF</span>
+        <span>
+          <span className="block text-2xl font-medium leading-tight tracking-[-0.02em]">{title}</span>
+          <span className="mt-3 inline-block text-[15px] text-accent">Open full screen ↗</span>
+        </span>
+      </a>
+    </>
+  );
 }

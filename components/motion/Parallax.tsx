@@ -19,7 +19,9 @@ export default function Parallax({
   const y = useTransform(scrollYProgress, [0, 1], [`${speed * 100}%`, `${-speed * 100}%`]);
   return (
     <div ref={ref} className={className}>
-      <motion.div style={{ y: reduce ? 0 : y }}>{children}</motion.div>
+      <motion.div className="h-full" style={{ y: reduce ? 0 : y }}>
+        {children}
+      </motion.div>
     </div>
   );
 }

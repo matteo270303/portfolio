@@ -39,7 +39,7 @@ export default function ContactPage() {
                 <a
                   href={`mailto:${e.email}`}
                   data-cursor="Write"
-                  className="block break-all text-3xl font-medium tracking-[-0.04em] transition-colors duration-500 hover:text-accent md:text-5xl"
+                  className="block whitespace-nowrap text-[5.6vw] font-medium tracking-[-0.04em] transition-colors duration-500 hover:text-accent sm:text-3xl md:text-5xl"
                 >
                   {e.email}
                 </a>

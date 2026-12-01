@@ -19,10 +19,10 @@ export default function Footer() {
       </Link>
 
       <div className="mx-auto grid max-w-site gap-12 px-6 py-16 md:grid-cols-12 md:px-12">
-        <div className="md:col-span-5">
+        <div className="md:col-span-6 lg:col-span-5">
           <p className="label !text-white/50">Contact</p>
           <Magnetic strength={0.2}>
-            <a href={`mailto:${about.email}`} className="link-u mt-4 inline-block text-2xl md:text-4xl">
+            <a href={`mailto:${about.email}`} className="link-u mt-4 inline-block text-[6vw] sm:text-2xl xl:text-4xl">
               {about.email}
             </a>
           </Magnetic>
@@ -32,7 +32,7 @@ export default function Footer() {
             </a>
           )}
         </div>
-        <div className="md:col-span-3 md:col-start-7">
+        <div className="md:col-span-2 md:col-start-8 lg:col-span-3 lg:col-start-7">
           <p className="label !text-white/50">Site</p>
           <ul className="mt-4 space-y-1">
             {NAV.map((n) => (
@@ -49,7 +49,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-1">
             {about.social.map((s) => (
               <li key={s.label}>
-                <a href={s.url} target="_blank" rel="noreferrer" className="link-u">
+                <a href={s.url} target="_blank" rel="noreferrer" className="link-u whitespace-nowrap">
                   {s.label} ↗
                 </a>
               </li>
