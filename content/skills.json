@@ -1,37 +1,35 @@
 [
   {
-    "category": "Languages",
+    "category": "World Models",
     "items": [
-      { "name": "TypeScript", "level": 5 },
-      { "name": "Python", "level": 5 },
-      { "name": "Rust", "level": 3 },
-      { "name": "Go", "level": 3 }
+      { "name": "World Models", "level": 4 },
+      { "name": "JEPA", "level": 4 },
+      { "name": "Energy-Based Models", "level": 4 },
+      { "name": "Video Understanding", "level": 4 }
     ]
   },
   {
-    "category": "Frontend",
+    "category": "Learning",
     "items": [
-      { "name": "React / Next.js", "level": 5 },
-      { "name": "Three.js / R3F", "level": 4 },
-      { "name": "Tailwind CSS", "level": 5 },
-      { "name": "WebGL / GLSL", "level": 3 }
+      { "name": "Deep Learning", "level": 4 },
+      { "name": "Representation Learning", "level": 4 },
+      { "name": "Contrastive Learning", "level": 4 }
     ]
   },
   {
-    "category": "Backend & Data",
+    "category": "Language and Vision",
     "items": [
-      { "name": "Node.js", "level": 4 },
-      { "name": "PostgreSQL", "level": 4 },
-      { "name": "Docker", "level": 4 },
-      { "name": "GraphQL", "level": 3 }
+      { "name": "Large Language Models", "level": 4 },
+      { "name": "NLP", "level": 4 },
+      { "name": "Computer Vision", "level": 4 }
     ]
   },
   {
-    "category": "AI / ML",
+    "category": "Knowledge and Retrieval",
     "items": [
-      { "name": "PyTorch", "level": 4 },
-      { "name": "Hugging Face", "level": 4 },
-      { "name": "LangChain", "level": 3 }
+      { "name": "RAG", "level": 4 },
+      { "name": "Knowledge Graphs", "level": 4 },
+      { "name": "GraphRAG", "level": 4 }
     ]
   }
 ]

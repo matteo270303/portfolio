@@ -1,10 +1,10 @@
 {
   "name": "Matteo Vigone",
-  "tagline": "Serial tinkerer, builder of ideas",
+  "tagline": "Researching world models: teaching machines how the world works",
   "bio": [
-    "Hi, I'm Matteo. I work at the intersection of research and software: I write papers, build prototypes and take notes compulsively.",
-    "My current focus is on automating software development with language-model agents, from requirements all the way to working web applications.",
-    "In my spare time I experiment with 3D graphics, music and cooking."
+    "I'm a Master's student in AI and Computer Science at the University of Bari, and my research is on world models: systems that learn an internal model of how the world works, so they can predict, reason and plan.",
+    "I believe this is the next real step for AI. Language alone doesn't teach common sense. Intelligence needs a model of the world learned from observation, and that is what I want to help build.",
+    "Before this, I worked on agentic LLM frameworks for end-to-end web development (SCOPE, Journal of Systems and Software). Outside research I'm into photography, hiking, music and cooking."
   ],
   "location": "Italy",
   "email": "matteovigone1@gmail.com",
