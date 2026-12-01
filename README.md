@@ -9,7 +9,7 @@ A multi-page editorial portfolio built with **Next.js 14 (App Router)**, **TypeS
 | `/` | Particle hero, intro, featured paper, latest talk, selected projects, skills marquee | all |
 | `/about/` | Bio, experience timeline, skills, hobbies | `about.json`, `timeline.json`, `skills.json`, `hobbies.json` |
 | `/research/` and `/research/[slug]/` | Publications, each with abstract, status, PDF viewer, DOI and BibTeX | `papers.json` |
-| `/projects/` and `/projects/[slug]/` | Filterable project grid and project pages (hidden from the menu while empty) | `projects.json` |
+| `/projects/` and `/projects/[slug]/` | Filterable project grid and project pages (shows "No projects published yet" while empty) | `projects.json` |
 | `/notes/` | Talks and notes filterable by field, with an inline PDF preview and slide download | `notes.json` |
 | `/contact/` | Personal and university email, socials, local time | `about.json` |
 
@@ -51,7 +51,7 @@ All content lives in `/content/*.json`. Put PDFs and images in `/public/uploads/
 
 - `skills.json` → `level` (1–5) orders the skills; level 5 is marked as *Core*.
 - `about.json` → `avatarColors` drives the abstract portrait on the About page.
-- `projects.json` → without an `image`, a typographic tile is generated. While the list is empty, Projects is hidden from the menu and the home page.
+- `projects.json` → without an `image`, a typographic tile is generated. While the list is empty, the Projects page shows "No projects published yet" and the home section is hidden.
 - `papers.json` → optional `status` (e.g. `"Under review"`) shows a badge; remove it once the paper is published.
 - `notes.json` → `pdf` is the in-page preview; optional `slides` is the original deck offered as a download, served byte-for-byte (keeps PowerPoint animations).
 - `timeline.json` → `year` is a free period (`"2022"`, `"Oct 2025 – Jun 2027"`, `"Oct 2026 – Present"`). Ongoing entries are shown under *Now* on the home page.

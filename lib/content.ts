@@ -66,11 +66,11 @@ export function isCurrent(entry: TimelineEntry, now = new Date()): boolean {
   return endDate >= now;
 }
 
-/** Primary navigation; sections without content are hidden. */
+/** Primary navigation. */
 export const NAV = [
   { href: '/about/', label: 'About' },
   { href: '/research/', label: 'Research' },
-  ...(projects.length > 0 ? [{ href: '/projects/', label: 'Projects' }] : []),
+  { href: '/projects/', label: 'Projects' },
   { href: '/notes/', label: 'Notes' },
   { href: '/contact/', label: 'Contact' },
 ];

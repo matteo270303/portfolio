@@ -6,10 +6,11 @@ import Reveal, { Rule } from '@/components/motion/Reveal';
 import Parallax from '@/components/motion/Parallax';
 import { PillLink } from '@/components/site/ui';
 import { ProjectVisual } from '@/components/site/ProjectList';
+import NoProjects from '@/components/site/NoProjects';
 import { projectBySlug, projects, slugify } from '@/lib/content';
 
 export function generateStaticParams() {
-  // Static export needs at least one path; with no projects it renders the 404 page.
+  // Static export needs at least one path; with no projects it shows the empty state.
   if (projects.length === 0) return [{ slug: 'none' }];
   return projects.map((p) => ({ slug: slugify(p.title) }));
 }
@@ -21,7 +22,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {
   const project = projectBySlug(params.slug);
-  if (!project) notFound();
+  if (!project) {
+    if (projects.length === 0) return <NoProjects />;
+    notFound();
+  }
   const idx = projects.indexOf(project);
   const next = projects[(idx + 1) % projects.length];
 

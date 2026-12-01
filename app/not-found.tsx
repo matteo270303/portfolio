@@ -1,6 +1,20 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { projects } from '@/lib/content';
+import NoProjects from '@/components/site/NoProjects';
 
 export default function NotFound() {
+  // On a static host every unknown URL lands here: under /projects/ with no
+  // published projects, show the empty state instead of a 404.
+  const [noProjects, setNoProjects] = useState(false);
+  useEffect(() => {
+    setNoProjects(projects.length === 0 && window.location.pathname.includes('/projects/'));
+  }, []);
+
+  if (noProjects) return <NoProjects />;
+
   return (
     <section className="mx-auto flex min-h-[80vh] max-w-site flex-col justify-end px-6 pb-16 md:px-12">
       <p className="label">(Error)</p>
