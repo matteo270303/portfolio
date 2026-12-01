@@ -30,14 +30,14 @@ export default function Hero() {
       <h1 className="sr-only">{about.name}</h1>
 
       {particles ? (
-        <ParticleField text={about.name} />
+        <ParticleField text="Welcome" />
       ) : (
         webgl !== null && (
           <div aria-hidden className="absolute inset-0 flex items-center justify-center">
             <SplitText
-              text={about.name}
+              text="Welcome"
               trigger="mount"
-              className="text-[26vw] font-medium leading-none tracking-[-0.06em]"
+              className="text-[20vw] font-medium leading-none tracking-[-0.06em]"
             />
           </div>
         )
@@ -45,7 +45,7 @@ export default function Hero() {
 
       <div className="pointer-events-none relative mx-auto grid w-full max-w-site grid-cols-2 items-end gap-6 md:grid-cols-12">
         <div className="col-span-2 md:col-span-5">
-          <p className="label mb-3">({about.location})</p>
+          <p className="label mb-3">{about.name} ({about.location})</p>
           <SplitText
             text={about.tagline}
             as="p"

@@ -1,7 +1,7 @@
 [
   {
     "title": "Sample Published Paper",
-    "authors": ["Capo", "Co-author A", "Co-author B"],
+    "authors": ["Matteo Vigone", "Co-author A", "Co-author B"],
     "venue": "International Conference of Examples (ICE)",
     "year": 2025,
     "abstract": "This is a sample abstract. Replace it with your real abstract. Upload the PDF to /public/uploads/papers and update the 'pdf' field.",
@@ -10,7 +10,7 @@
   },
   {
     "title": "A Survey on Voxel Rendering",
-    "authors": ["Capo"],
+    "authors": ["Matteo Vigone"],
     "venue": "Example Journal",
     "year": 2024,
     "abstract": "An overview of modern voxel-based rendering techniques. Placeholder — replace it with your real paper.",
