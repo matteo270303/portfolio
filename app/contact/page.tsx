@@ -28,19 +28,26 @@ export default function ContactPage() {
 
       <Reveal delay={0.7} className="mt-20">
         <Rule />
-        <div className="flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between">
-          <Magnetic strength={0.15}>
-            <a
-              href={`mailto:${about.email}`}
-              data-cursor="Write"
-              className="block break-all text-3xl font-medium tracking-[-0.04em] transition-colors duration-500 hover:text-accent md:text-6xl"
-            >
-              {about.email}
-            </a>
-          </Magnetic>
-          <CopyButton text={about.email} label="Copy email" />
-        </div>
-        <Rule className="!bg-line" />
+        {[
+          { label: 'Personal', email: about.email },
+          ...(about.universityEmail ? [{ label: 'University', email: about.universityEmail }] : []),
+        ].map((e) => (
+          <div key={e.email} className="border-b border-line py-10">
+            <p className="label">{e.label}</p>
+            <div className="mt-3 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <Magnetic strength={0.15}>
+                <a
+                  href={`mailto:${e.email}`}
+                  data-cursor="Write"
+                  className="block break-all text-3xl font-medium tracking-[-0.04em] transition-colors duration-500 hover:text-accent md:text-5xl"
+                >
+                  {e.email}
+                </a>
+              </Magnetic>
+              <CopyButton text={e.email} label="Copy" />
+            </div>
+          </div>
+        ))}
       </Reveal>
 
       <div className="grid gap-12 py-16 md:grid-cols-12">

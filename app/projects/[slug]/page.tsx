@@ -9,6 +9,8 @@ import { ProjectVisual } from '@/components/site/ProjectList';
 import { projectBySlug, projects, slugify } from '@/lib/content';
 
 export function generateStaticParams() {
+  // Static export needs at least one path; with no projects it renders the 404 page.
+  if (projects.length === 0) return [{ slug: 'none' }];
   return projects.map((p) => ({ slug: slugify(p.title) }));
 }
 

@@ -1,26 +1,32 @@
 [
   {
-    "year": "2026",
-    "role": "Master's Student in AI and Computer Science",
-    "org": "University of Bari Aldo Moro (Uniba)",
-    "description": "Starting research on world models, with a focus on self-supervised representation learning and JEPA-style architectures."
+    "year": "Oct 2026 – Present",
+    "role": "Research Collaboration",
+    "org": "CILab Research Group",
+    "description": "Research collaboration on world models."
   },
   {
-    "year": "2024",
-    "role": "Previous role",
-    "org": "Company / University",
-    "description": "Placeholder. Describe a professional or academic experience."
+    "year": "Feb 2026 – Jul 2026",
+    "role": "Research Fellow",
+    "org": "SWAP Research Group",
+    "description": "Research fellowship (assegno di ricerca)."
+  },
+  {
+    "year": "Oct 2025 – Jun 2027",
+    "role": "Master's Degree in AI and Computer Science",
+    "org": "University of Bari Aldo Moro (Uniba)",
+    "description": "Expected June 2027. Research focus on world models and self-supervised representation learning."
+  },
+  {
+    "year": "Oct 2022 – Jul 2025",
+    "role": "Bachelor's Degree in Computer Science",
+    "org": "University of Bari Aldo Moro (Uniba)",
+    "description": "Undergraduate studies in Computer Science."
   },
   {
     "year": "2022",
-    "role": "Internship",
-    "org": "Example company",
-    "description": "Placeholder. Add details about a formative experience."
-  },
-  {
-    "year": "2020",
-    "role": "Degree / Diploma",
-    "org": "University / School",
-    "description": "Placeholder. Studies and education."
+    "role": "High School Diploma",
+    "org": "Accounting and Finance (Ragioneria)",
+    "description": "Technical high school diploma in accounting and finance."
   }
 ]

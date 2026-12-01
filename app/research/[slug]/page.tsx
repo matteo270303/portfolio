@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SplitText from '@/components/motion/SplitText';
 import Reveal, { Rule } from '@/components/motion/Reveal';
-import { CopyButton, PdfFrame, PillLink } from '@/components/site/ui';
+import { CopyButton, PdfFrame, PillLink, StatusBadge } from '@/components/site/ui';
 import { bibtex, paperBySlug, papers, slugify } from '@/lib/content';
 import { asset } from '@/lib/utils';
 
@@ -24,7 +24,8 @@ export default function PaperPage({ params }: { params: { slug: string } }) {
 
   const meta = [
     { k: 'Authors', v: paper.authors.join(', ') },
-    { k: 'Published in', v: paper.venue },
+    { k: paper.status ? 'Submitted to' : 'Published in', v: paper.venue },
+    ...(paper.status ? [{ k: 'Status', v: paper.status }] : []),
     { k: 'Year', v: String(paper.year) },
     ...(paper.doi ? [{ k: 'DOI', v: paper.doi }] : []),
   ];
@@ -43,6 +44,11 @@ export default function PaperPage({ params }: { params: { slug: string } }) {
           stagger={0.04}
           className="mt-8 block max-w-6xl text-5xl font-medium leading-[0.95] tracking-[-0.045em] md:text-8xl"
         />
+        {paper.status && (
+          <Reveal delay={0.6} y={10} className="-ml-3 mt-8">
+            <StatusBadge status={paper.status} />
+          </Reveal>
+        )}
       </header>
 
       <section className="mx-auto max-w-site px-6 md:px-12">

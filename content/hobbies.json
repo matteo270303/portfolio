@@ -1,8 +1,7 @@
 [
-  { "name": "Photography", "description": "Chasing the light in the quietest hours of the day.", "icon": "📷" },
-  { "name": "Cooking", "description": "Kitchen experiments, mostly pasta and desserts.", "icon": "🍝" },
-  { "name": "Hiking", "description": "Mountains, trails and topographic maps.", "icon": "🥾" },
-  { "name": "Reading", "description": "Sci-fi, technical essays and contemporary fiction.", "icon": "📖" },
-  { "name": "Music", "description": "I play the guitar (badly) and listen to everything (gladly).", "icon": "🎸" },
-  { "name": "Indie games", "description": "Pixel art, roguelikes and puzzle games.", "icon": "🎮" }
+  { "name": "Guitar", "description": "Playing the guitar is how I switch off.", "icon": "🎸" },
+  { "name": "TV series", "description": "Always in the middle of a good series.", "icon": "📺" },
+  { "name": "Anime", "description": "Anime, from the classics to the latest seasons.", "icon": "🍥" },
+  { "name": "Science books", "description": "Reading science books to see the world from new angles.", "icon": "📚" },
+  { "name": "Cooking", "description": "Experimenting in the kitchen.", "icon": "🍝" }
 ]

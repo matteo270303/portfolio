@@ -84,9 +84,14 @@ export default function NotesBrowser({ items }: { items: Note[] }) {
                     {open.title}
                   </motion.h2>
                 </div>
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3">
+                  {open.slides && (
+                    <PillLink href={asset(open.slides)} download dark>
+                      Download animated slides (.pptx)
+                    </PillLink>
+                  )}
                   <PillLink href={asset(open.pdf)} download>
-                    Download
+                    {open.slides ? 'PDF' : 'Download'}
                   </PillLink>
                   <button
                     onClick={() => setOpen(null)}
@@ -96,6 +101,11 @@ export default function NotesBrowser({ items }: { items: Note[] }) {
                   </button>
                 </div>
               </div>
+              {open.slides && (
+                <p className="px-6 pt-4 text-[14px] text-mute md:px-12">
+                  Static preview. The animations are part of the talk: download the .pptx to see the slides as presented.
+                </p>
+              )}
               <div className="flex-1 p-4 md:p-8">
                 <PdfFrame src={open.pdf} title={open.title} className="h-full" />
               </div>

@@ -19,7 +19,7 @@ export default function Timeline({ items }: { items: TimelineEntry[] }) {
         <li key={`${t.year}-${t.role}`} className="relative grid pb-16 pl-8 md:grid-cols-4 md:pl-0">
           <span className="absolute left-0 top-3 h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-accent bg-paper md:left-[25%]" />
           <Reveal y={20} className="md:pr-12 md:text-right">
-            <span className="font-serif text-4xl italic text-accent md:text-6xl">{t.year}</span>
+            <span className="font-serif text-3xl italic leading-tight text-accent md:text-4xl">{t.year}</span>
           </Reveal>
           <Reveal y={30} delay={0.1} className="mt-2 md:col-span-3 md:mt-0 md:pl-12">
             <h3 className="text-2xl font-medium tracking-[-0.02em] md:text-4xl">{t.role}</h3>

@@ -5,17 +5,7 @@ import notesJson from '@/content/notes.json';
 import skillsJson from '@/content/skills.json';
 import timelineJson from '@/content/timeline.json';
 import hobbiesJson from '@/content/hobbies.json';
-import experimentsJson from '@/content/experiments.json';
-import type {
-  AboutData,
-  Experiment,
-  Hobby,
-  Note,
-  Paper,
-  Project,
-  SkillGroup,
-  TimelineEntry,
-} from '@/types';
+import type { AboutData, Hobby, Note, Paper, Project, SkillGroup, TimelineEntry } from '@/types';
 
 export const about = aboutJson as AboutData;
 export const projects = projectsJson as Project[];
@@ -23,7 +13,6 @@ export const notes = notesJson as Note[];
 export const skills = skillsJson as SkillGroup[];
 export const timeline = timelineJson as TimelineEntry[];
 export const hobbies = hobbiesJson as Hobby[];
-export const experiments = experimentsJson as Experiment[];
 
 /** Papers, newest first. */
 export const papers = [...(papersJson as Paper[])].sort((a, b) => b.year - a.year);
@@ -57,21 +46,31 @@ export function bibtex(p: Paper): string {
     `  year    = {${p.year}}`,
   ];
   if (p.doi) lines.push(`  doi     = {${p.doi}}`);
+  if (p.status) lines.push(`  note    = {${p.status}}`);
   return `@article{${key},\n${lines.join(',\n')}\n}`;
 }
 
-export const STATUS_LABEL: Record<Experiment['status'], string> = {
-  'in-progress': 'In progress',
-  completed: 'Completed',
-  archived: 'Archived',
-};
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
-/** Primary navigation. */
+/**
+ * True when a timeline entry is still ongoing: its period says "Present"
+ * or ends ("Mon YYYY" or "YYYY") in the future.
+ */
+export function isCurrent(entry: TimelineEntry, now = new Date()): boolean {
+  if (/present/i.test(entry.year)) return true;
+  const end = entry.year.split(/[–-]/).pop()?.trim() ?? '';
+  const m = end.match(/(?:([A-Za-z]{3})[a-z]*\s+)?(\d{4})/);
+  if (!m || !entry.year.match(/[–-]/)) return false;
+  const month = m[1] ? MONTHS.indexOf(m[1].toLowerCase()) : 11;
+  const endDate = new Date(Number(m[2]), Math.max(0, month) + 1, 0, 23, 59);
+  return endDate >= now;
+}
+
+/** Primary navigation; sections without content are hidden. */
 export const NAV = [
   { href: '/about/', label: 'About' },
   { href: '/research/', label: 'Research' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/lab/', label: 'Lab' },
+  ...(projects.length > 0 ? [{ href: '/projects/', label: 'Projects' }] : []),
   { href: '/notes/', label: 'Notes' },
   { href: '/contact/', label: 'Contact' },
 ];

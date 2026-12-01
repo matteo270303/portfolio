@@ -110,6 +110,19 @@ export function CopyButton({ text, label, done = 'Copied' }: { text: string; lab
   );
 }
 
+/** Small pill for a paper's publication status (e.g. "Under review"), with a live dot. */
+export function StatusBadge({ status }: { status: string }) {
+  return (
+    <span className="ml-3 inline-flex items-center gap-2 rounded-full border border-accent px-3 py-0.5 align-middle text-[11px] uppercase tracking-[0.14em] text-accent">
+      <span className="relative flex h-1.5 w-1.5">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+      </span>
+      {status}
+    </span>
+  );
+}
+
 /** Native browser PDF viewer (works with static export). */
 export function PdfFrame({ src, title, className = 'h-[80vh]' }: { src: string; title: string; className?: string }) {
   return <iframe title={title} src={`${asset(src)}#view=FitH`} className={`w-full border border-line bg-white ${className}`} />;

@@ -4,10 +4,11 @@
   "bio": [
     "I'm a Master's student in AI and Computer Science at the University of Bari, and my research is on world models: systems that learn an internal model of how the world works, so they can predict, reason and plan.",
     "I believe this is the next real step for AI. Language alone doesn't teach common sense. Intelligence needs a model of the world learned from observation, and that is what I want to help build.",
-    "Before this, I worked on agentic LLM frameworks for end-to-end web development (SCOPE, Journal of Systems and Software). Outside research I'm into photography, hiking, music and cooking."
+    "Before this, I worked on SCOPE, an agentic LLM framework for end-to-end web application generation, currently under review at the Journal of Systems and Software. Outside research I play the guitar, read science books, watch anime and TV series, and cook."
   ],
   "location": "Italy",
   "email": "matteovigone1@gmail.com",
+  "universityEmail": "m.vigone@studenti.uniba.it",
   "social": [
     { "label": "GitHub", "url": "https://github.com/" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/" },

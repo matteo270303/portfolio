@@ -12,7 +12,7 @@ export default function NotesPage() {
         eyebrow="(Study)"
         title="Notes"
         count={notes.length}
-        intro="Lecture notes and summaries I wrote while studying. Free to read and download."
+        intro="Seminars, talks and study material, mostly on world models and deep learning. Free to read and download."
       />
       <section className="mx-auto max-w-site px-6 md:px-12">
         <NotesBrowser items={notes} />

@@ -26,6 +26,11 @@ export default function Footer() {
               {about.email}
             </a>
           </Magnetic>
+          {about.universityEmail && (
+            <a href={`mailto:${about.universityEmail}`} className="link-u mt-3 block w-fit text-lg text-white/70">
+              {about.universityEmail}
+            </a>
+          )}
         </div>
         <div className="md:col-span-3 md:col-start-7">
           <p className="label !text-white/50">Site</p>

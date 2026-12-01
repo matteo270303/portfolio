@@ -1,26 +1,10 @@
 [
   {
-    "title": "Sample Published Paper",
-    "authors": ["Matteo Vigone", "Co-author A", "Co-author B"],
-    "venue": "International Conference of Examples (ICE)",
-    "year": 2025,
-    "abstract": "This is a sample abstract. Replace it with your real abstract. Upload the PDF to /public/uploads/papers and update the 'pdf' field.",
-    "pdf": "/uploads/papers/sample-paper.pdf",
-    "doi": "10.0000/example.0000"
-  },
-  {
-    "title": "A Survey on Voxel Rendering",
-    "authors": ["Matteo Vigone"],
-    "venue": "Example Journal",
-    "year": 2024,
-    "abstract": "An overview of modern voxel-based rendering techniques. Placeholder — replace it with your real paper.",
-    "pdf": "/uploads/papers/sample-paper.pdf"
-  },
-  {
     "title": "SCOPE framework",
-    "authors": ["Vigone et. al."],
-    "venue": "Journal of systems and software",
+    "authors": ["Vigone et al."],
+    "venue": "Journal of Systems and Software",
     "year": 2026,
+    "status": "Under review",
     "abstract": "Automating the end-to-end development of web applications remains a critical challenge in software engineering. Current autonomous-agentic frameworks...",
     "pdf": "/uploads/papers/_The_Journal_of_Systems_and_Software__SCOPE.pdf"
   }

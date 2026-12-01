@@ -3,6 +3,7 @@ import Link from 'next/link';
 import PageHero from '@/components/site/PageHero';
 import Reveal, { Rule } from '@/components/motion/Reveal';
 import { papers, slugify } from '@/lib/content';
+import { StatusBadge } from '@/components/site/ui';
 
 export const metadata: Metadata = { title: 'Research' };
 
@@ -19,7 +20,7 @@ export default function ResearchPage() {
         <div className="hidden grid-cols-12 gap-4 pb-4 md:grid">
           <span className="label col-span-2">Year</span>
           <span className="label col-span-6">Title</span>
-          <span className="label col-span-4">Published in</span>
+          <span className="label col-span-4">Venue</span>
         </div>
         <Rule />
         <ul>
@@ -40,7 +41,10 @@ export default function ResearchPage() {
                     <p className="mt-3 text-mute transition-colors group-hover:text-paper/60">{p.authors.join(', ')}</p>
                   </div>
                   <div className="relative col-span-12 flex items-start justify-between gap-4 text-[15px] transition-colors duration-500 group-hover:text-paper md:col-span-4 md:pr-4">
-                    <span>{p.venue}</span>
+                    <span>
+                      {p.venue}
+                      {p.status && <StatusBadge status={p.status} />}
+                    </span>
                     <span className="translate-x-[-8px] opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100">
                       →
                     </span>

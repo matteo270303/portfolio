@@ -1,26 +1,9 @@
 [
   {
-    "title": "Linear Algebra Notes",
-    "field": "Mathematics",
-    "description": "A summary of the key concepts: matrices, eigenvalues, decompositions.",
-    "pdf": "/uploads/notes/sample-note.pdf"
-  },
-  {
-    "title": "Machine Learning Notes",
-    "field": "Computer Science",
-    "description": "Notes on regression, classification, neural networks and regularisation techniques.",
-    "pdf": "/uploads/notes/sample-note.pdf"
-  },
-  {
-    "title": "Philosophy Notes",
-    "field": "Humanities",
-    "description": "Reading notes on contemporary thought. Placeholder.",
-    "pdf": "/uploads/notes/sample-note.pdf"
-  },
-  {
-    "title": "Quantum Physics Notes",
-    "field": "Physics",
-    "description": "Core concepts, postulates and thought experiments. Placeholder.",
-    "pdf": "/uploads/notes/sample-note.pdf"
+    "title": "From World Models to JEPA",
+    "field": "World Models",
+    "description": "Seminar for the Deep Learning course (with Prof. Gennaro Vessio, December 2026): how a machine can learn to predict the world, and why it shouldn't do it pixel by pixel. Covers LeCun's path towards autonomous machine intelligence, energy-based models, representation collapse (VICReg, SIGReg) and the JEPA family (V-JEPA, VL-JEPA, H-JEPA). Slides in Italian.",
+    "pdf": "/uploads/notes/world-models-jepa-seminar.pdf",
+    "slides": "/uploads/notes/world-models-jepa-seminar.pptx"
   }
 ]

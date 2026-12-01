@@ -18,13 +18,18 @@ export interface Paper {
   abstract: string;
   pdf?: string;
   doi?: string;
+  /** Publication status, e.g. "Under review". Omit once published. */
+  status?: string;
 }
 
 export interface Note {
   title: string;
   field: string;
   description: string;
+  /** PDF shown in the in-page viewer. */
   pdf?: string;
+  /** Original slide deck offered as a download (kept untouched). */
+  slides?: string;
 }
 
 export interface SkillGroup {
@@ -33,6 +38,7 @@ export interface SkillGroup {
 }
 
 export interface TimelineEntry {
+  /** Period, e.g. "2022", "Oct 2025 – Jun 2027" or "Oct 2026 – Present". */
   year: string;
   role: string;
   org: string;
@@ -45,19 +51,15 @@ export interface Hobby {
   icon: string;
 }
 
-export interface Experiment {
-  title: string;
-  status: 'in-progress' | 'completed' | 'archived';
-  summary: string;
-  link?: string;
-}
-
 export interface AboutData {
   name: string;
   tagline: string;
   bio: string[];
   location: string;
+  /** Personal email. */
   email: string;
+  /** University email. */
+  universityEmail?: string;
   social: { label: string; url: string }[];
   avatarColors: { skin: string; hair: string; shirt: string; pants: string };
 }

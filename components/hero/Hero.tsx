@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
-import { about, timeline } from '@/lib/content';
+import { about, isCurrent, timeline } from '@/lib/content';
 import { EASE } from '@/lib/utils';
 import SplitText from '@/components/motion/SplitText';
 
@@ -22,7 +22,11 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const [webgl, setWebgl] = useState<boolean | null>(null);
   useEffect(() => setWebgl(hasWebGL()), []);
-  const current = timeline[0];
+  // Ongoing roles; master's degree first so it reads as the main affiliation.
+  const current = timeline
+    .filter((t) => isCurrent(t))
+    .sort((a, b) => Number(/degree/i.test(b.role)) - Number(/degree/i.test(a.role)))
+    .slice(0, 2);
   const particles = webgl && !reduce;
 
   return (
@@ -54,7 +58,7 @@ export default function Hero() {
             className="font-serif text-4xl italic leading-[1.05] lg:text-6xl"
           />
         </div>
-        {current && (
+        {current.length > 0 && (
           <motion.div
             className="md:col-span-3 md:col-start-7"
             initial={{ opacity: 0, y: 20 }}
@@ -62,11 +66,13 @@ export default function Hero() {
             transition={{ duration: 1, ease: EASE, delay: 0.9 }}
           >
             <p className="label">Now</p>
-            <p className="mt-1 text-[15px]">
-              {current.role}
-              <br />
-              <span className="text-mute">{current.org}</span>
-            </p>
+            {current.map((c) => (
+              <p key={c.role} className="mt-2 text-[15px] leading-snug">
+                {c.role}
+                <br />
+                <span className="text-mute">{c.org}</span>
+              </p>
+            ))}
           </motion.div>
         )}
         <motion.div
