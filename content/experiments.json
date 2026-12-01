@@ -2,19 +2,19 @@
   {
     "title": "Generative voxel garden",
     "status": "in-progress",
-    "summary": "Procedural generator che fa crescere piccoli giardini voxel nel browser.",
+    "summary": "A procedural generator that grows small voxel gardens in the browser.",
     "link": "https://github.com/"
   },
   {
     "title": "ML notebook lab",
     "status": "completed",
-    "summary": "Raccolta di notebook con esperimenti su reti neurali e dataset open.",
+    "summary": "A collection of notebooks with experiments on neural networks and open datasets.",
     "link": "https://github.com/"
   },
   {
-    "title": "Mini compilatore",
+    "title": "Mini compiler",
     "status": "archived",
-    "summary": "Un compilatore giocattolo per un linguaggio inventato. Solo a scopo didattico.",
+    "summary": "A toy compiler for a made-up language. For learning purposes only.",
     "link": "https://github.com/"
   }
 ]

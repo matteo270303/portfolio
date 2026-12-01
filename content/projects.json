@@ -1,25 +1,25 @@
 [
   {
     "title": "Voxel Portfolio",
-    "summary": "Questo stesso sito! Un portfolio 3D con stanze esplorabili in tempo reale, costruito con Next.js, React Three Fiber e Tailwind.",
+    "summary": "The previous version of this site: a 3D portfolio with rooms you could explore in real time, built with Next.js, React Three Fiber and Tailwind.",
     "tags": ["Next.js", "Three.js", "React", "Tailwind"],
     "link": "https://github.com/",
     "image": "/uploads/projects/portfolio-thumb.svg"
   },
   {
-    "title": "Progetto X",
-    "summary": "Placeholder. Sostituisci con un tuo progetto reale: aggiungi descrizione, tag, link e una thumbnail in /public/uploads/projects.",
+    "title": "Project X",
+    "summary": "Placeholder. Replace it with one of your real projects: add a description, tags, a link and a thumbnail in /public/uploads/projects.",
     "tags": ["AI", "Python"],
     "link": "https://github.com/"
   },
   {
-    "title": "Progetto Y",
-    "summary": "Placeholder per un progetto open-source o un esperimento personale.",
+    "title": "Project Y",
+    "summary": "Placeholder for an open-source project or a personal experiment.",
     "tags": ["Web", "TypeScript"]
   },
   {
-    "title": "Progetto Z",
-    "summary": "Placeholder. Idea per uno strumento data-viz, o un piccolo gioco, o una libreria.",
+    "title": "Project Z",
+    "summary": "Placeholder. An idea for a data-viz tool, a small game or a library.",
     "tags": ["Data", "Visualization"]
   }
 ]

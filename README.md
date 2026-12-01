@@ -1,141 +1,67 @@
-# Voxel Portfolio
+# Portfolio
 
-Un portfolio 3D voxel-style costruito con **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS** e **React Three Fiber**. Esplora una piccola casa con 8 stanze: ognuna contiene una sezione del portfolio (chi sono, progetti, paper, appunti, skills, timeline, hobby ed esperimenti).
+A multi-page editorial portfolio built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lenis** and **React Three Fiber** (interactive particle field on the home page). It is exported as a static site for GitHub Pages.
 
-> Stile: pastel cozy con palette calda. Ispirazione Minecraft + cottagecore. Niente texture esterne pesanti — tutto generato in voxel.
+## Pages
 
-## Avvio in locale
+| Route | Content | Source |
+| --- | --- | --- |
+| `/` | Particle hero, intro, numbers, featured paper, selected projects, skills marquee | all |
+| `/about/` | Bio, experience timeline, skills, hobbies | `about.json`, `timeline.json`, `skills.json`, `hobbies.json` |
+| `/research/` and `/research/[slug]/` | Publications, each with abstract, PDF viewer, DOI and BibTeX | `papers.json` |
+| `/projects/` and `/projects/[slug]/` | Filterable project grid and project pages | `projects.json` |
+| `/lab/` | Experiments grouped by status | `experiments.json` |
+| `/notes/` | Notes filterable by field, with an inline PDF viewer | `notes.json` |
+| `/contact/` | Email, socials, local time | `about.json` |
+
+Detail page slugs are derived from each title, so no extra JSON field is needed.
+
+## Running locally
 
 ```bash
-# 1. Installare le dipendenze
 npm install
-
-# 2. Avviare il dev server
-npm run dev
-
-# Apri http://localhost:3000
+npm run dev     # http://localhost:3000
 ```
 
-Richiede Node.js 18+.
+Requires Node.js 18+.
 
-## Comandi principali
-
-| Comando | Descrizione |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Server di sviluppo con hot-reload |
-| `npm run build` | Build di produzione + export statico in `out/` |
-| `npm run lint` | Lint con ESLint (config Next) |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Production build + static export to `out/` |
+| `npm run lint` | ESLint (Next config) |
 
-## Struttura del progetto
+## Project structure
 
 ```
 portfolio/
-├── app/                # Next.js App Router (entry point)
+├── app/                # Routes (App Router), layout, page transition template
 ├── components/
-│   ├── three/          # Tutto il 3D (Scene, House, Player, rooms, primitives)
-│   └── ui/             # HUD, modali, sezioni di contenuto, viewer PDF
-├── content/            # JSON con i contenuti del portfolio (modificabili)
-├── lib/                # Logica condivisa (rooms, store, geometria, hook)
-├── public/uploads/     # Cartella per PDF, immagini, paper, appunti
-└── types/              # Tipi TypeScript condivisi
+│   ├── hero/           # WebGL particle field
+│   ├── motion/         # Reusable animation primitives (text reveal, marquee, magnetic, parallax…)
+│   └── site/           # Header, footer, cursor, preloader, lists, grids, viewers
+├── content/            # JSON content (edit these)
+├── lib/                # Content loading, slugs, BibTeX, helpers
+├── public/uploads/     # PDFs, images, papers, notes
+└── types/              # Shared TypeScript types
 ```
 
-## Modificare i contenuti
+## Editing content
 
-I contenuti sono in `/content/*.json`. Modifica liberamente:
+All content lives in `/content/*.json`. Put PDFs and images in `/public/uploads/<subfolder>/` and reference them as `/uploads/...`.
 
-| File | Stanza | Sezione |
-| --- | --- | --- |
-| `about.json` | Soggiorno | Chi sono, bio, social, palette dell'avatar |
-| `projects.json` | Studio | Progetti realizzati |
-| `papers.json` | Biblioteca | Paper / articoli pubblicati (con PDF) |
-| `notes.json` | Camera | Appunti per materia (con PDF) |
-| `skills.json` | Cucina | Tech stack e livelli (1-5) |
-| `timeline.json` | Giardino | Esperienze e formazione |
-| `hobbies.json` | Bagno | Interessi e curiosità |
-| `experiments.json` | Garage | Prototipi e lab |
+- `skills.json` → `level` (1–5) orders the skills; level 5 is marked as *Core*.
+- `about.json` → `avatarColors` drives the abstract portrait on the About page.
+- `projects.json` → without an `image`, a typographic tile is generated.
 
-Per aggiungere PDF/immagini, mettili in `/public/uploads/<sottocartella>/` e referenzia il path con `/uploads/...` nei JSON.
+## Motion
 
-## Personalizzare lo stile
+Page transitions, word-by-word text reveals, scroll-linked text, smooth scrolling, a custom cursor, magnetic buttons, a velocity-driven marquee and the particle hero. Everything respects `prefers-reduced-motion`: with it enabled, the site renders without animations and the hero falls back to plain typography.
 
-Le palette sono definite in due posti che condividono i colori:
+## Deploying to GitHub Pages
 
-- `tailwind.config.ts` → utility CSS (`bg-coral`, `text-cocoa`, ecc.)
-- `app/globals.css` → variabili CSS (`--color-coral`)
+`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`. It sets `NEXT_PUBLIC_BASE_PATH` automatically: empty for a `<username>.github.io` repository, `/<repo>` otherwise. `public/.nojekyll` stops GitHub Pages from filtering folders that start with `_`.
 
-Le palette delle 8 stanze (colori muri/pavimenti/accent) sono in `lib/rooms.ts`.
+## License
 
-## Comandi nel gioco
-
-- **WASD** o **frecce direzionali** → movimento
-- **1-8** → teletrasporto rapido a una stanza
-- **Click** sugli oggetti che brillano → apre il contenuto della sezione
-- **Doppio click** sulla minimappa o lista a sinistra → teletrasporto + apertura contenuto
-- **Esc** → chiude i pannelli aperti
-- **? / Aiuto** in alto a destra → mostra il pannello con tutti i comandi
-
-## Deploy su GitHub Pages
-
-Il progetto è già configurato per export statico (`output: 'export'` in `next.config.mjs`). Due scenari:
-
-### A) Repository chiamato `<username>.github.io`
-
-Il sito sarà servito alla root. Non serve impostare `NEXT_PUBLIC_BASE_PATH`.
-
-```bash
-npm run build      # genera la cartella out/
-# Pubblica il contenuto di out/ sul branch gh-pages (oppure main / docs/)
-```
-
-### B) Repository qualunque (es. `voxel-portfolio`)
-
-Il sito sarà servito su `https://<username>.github.io/voxel-portfolio/`.
-Devi impostare il base path:
-
-```bash
-NEXT_PUBLIC_BASE_PATH=/voxel-portfolio npm run build
-# Pubblica out/ sul branch gh-pages
-```
-
-> Il file `public/.nojekyll` è già incluso per evitare che GitHub Pages
-> filtri le cartelle che iniziano con `_`.
-
-### Esempio di workflow GitHub Actions
-
-Crea `.github/workflows/deploy.yml` con:
-
-```yaml
-name: Deploy to GitHub Pages
-on:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: npm }
-      - run: npm ci
-      - run: NEXT_PUBLIC_BASE_PATH=/${{ github.event.repository.name }} npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: out }
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
-
-## Licenza
-
-MIT — usa, modifica, divertiti.
+MIT

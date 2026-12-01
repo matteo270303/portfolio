@@ -1,26 +1,26 @@
 [
   {
     "year": "2026",
-    "role": "Posizione attuale",
-    "org": "Azienda / Università",
-    "description": "Placeholder. Descrivi cosa fai adesso, su cosa stai lavorando."
+    "role": "Current position",
+    "org": "Company / University",
+    "description": "Placeholder. Describe what you do now and what you are working on."
   },
   {
     "year": "2024",
-    "role": "Ruolo precedente",
-    "org": "Azienda / Università",
-    "description": "Placeholder. Descrivi un'esperienza professionale o accademica."
+    "role": "Previous role",
+    "org": "Company / University",
+    "description": "Placeholder. Describe a professional or academic experience."
   },
   {
     "year": "2022",
-    "role": "Tirocinio",
-    "org": "Azienda di esempio",
-    "description": "Placeholder. Aggiungi dettagli su un'esperienza formativa."
+    "role": "Internship",
+    "org": "Example company",
+    "description": "Placeholder. Add details about a formative experience."
   },
   {
     "year": "2020",
-    "role": "Laurea / Diploma",
-    "org": "Università / Scuola",
-    "description": "Placeholder. Studi e formazione."
+    "role": "Degree / Diploma",
+    "org": "University / School",
+    "description": "Placeholder. Studies and education."
   }
 ]

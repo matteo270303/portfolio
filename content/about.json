@@ -1,12 +1,12 @@
 {
   "name": "Capo",
-  "tagline": "Curioso seriale, costruttore di idee",
+  "tagline": "Serial tinkerer, builder of ideas",
   "bio": [
-    "Ciao, sono Capo. Benvenutə nel mio portfolio voxel — pensa a una piccola casa virtuale dove ogni stanza racconta un pezzo di me.",
-    "Mi occupo di ricerca, scrivo paper, costruisco prototipi e prendo appunti compulsivamente. Nel tempo libero sperimento con grafica 3D, musica e cucina.",
-    "Esplora la casa con WASD oppure usa i tasti 1-8 per teletrasportarti tra le stanze. Clicca sugli oggetti che brillano per scoprire i contenuti."
+    "Hi, I'm Capo. I work at the intersection of research and software: I write papers, build prototypes and take notes compulsively.",
+    "My current focus is on automating software development with language-model agents, from requirements all the way to working web applications.",
+    "In my spare time I experiment with 3D graphics, music and cooking."
   ],
-  "location": "Italia",
+  "location": "Italy",
   "email": "matteovigone1@gmail.com",
   "social": [
     { "label": "GitHub", "url": "https://github.com/" },

@@ -1,26 +1,26 @@
 [
   {
-    "title": "Appunti di Algebra Lineare",
-    "field": "Matematica",
-    "description": "Riassunto dei concetti chiave: matrici, autovalori, decomposizioni.",
+    "title": "Linear Algebra Notes",
+    "field": "Mathematics",
+    "description": "A summary of the key concepts: matrices, eigenvalues, decompositions.",
     "pdf": "/uploads/notes/sample-note.pdf"
   },
   {
-    "title": "Appunti di Machine Learning",
+    "title": "Machine Learning Notes",
     "field": "Computer Science",
-    "description": "Note su regressione, classificazione, reti neurali e tecniche di regolarizzazione.",
+    "description": "Notes on regression, classification, neural networks and regularisation techniques.",
     "pdf": "/uploads/notes/sample-note.pdf"
   },
   {
-    "title": "Appunti di Filosofia",
-    "field": "Umanistica",
-    "description": "Tracce di lettura sul pensiero contemporaneo. Placeholder.",
+    "title": "Philosophy Notes",
+    "field": "Humanities",
+    "description": "Reading notes on contemporary thought. Placeholder.",
     "pdf": "/uploads/notes/sample-note.pdf"
   },
   {
-    "title": "Appunti di Fisica Quantistica",
-    "field": "Fisica",
-    "description": "Concetti base, postulati, esperimenti mentali. Placeholder.",
+    "title": "Quantum Physics Notes",
+    "field": "Physics",
+    "description": "Core concepts, postulates and thought experiments. Placeholder.",
     "pdf": "/uploads/notes/sample-note.pdf"
   }
 ]

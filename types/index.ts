@@ -1,55 +1,6 @@
 /**
- * Shared types used across the 3D scene and UI overlay.
+ * Content types. Each one mirrors a JSON file in /content.
  */
-
-export type RoomId =
-  | 'living'
-  | 'studio'
-  | 'library'
-  | 'bedroom'
-  | 'kitchen'
-  | 'garden'
-  | 'bathroom'
-  | 'garage';
-
-export type SectionKind =
-  | 'about'
-  | 'projects'
-  | 'papers'
-  | 'notes'
-  | 'skills'
-  | 'timeline'
-  | 'hobbies'
-  | 'experiments';
-
-export interface RoomConfig {
-  /** Stable identifier */
-  id: RoomId;
-  /** Display name (Italian) */
-  name: string;
-  /** Short subtitle/description */
-  subtitle: string;
-  /** Section associated with this room */
-  section: SectionKind;
-  /** Numeric shortcut (1-8) */
-  shortcut: number;
-  /** Pastel accent color (hex) */
-  color: string;
-  /** Wall color (hex) */
-  wallColor: string;
-  /** Floor color (hex) */
-  floorColor: string;
-  /** Top-down grid coordinates inside the house grid */
-  gridX: number;
-  gridZ: number;
-  /** Width / Depth in voxel units (must match grid cell) */
-  width: number;
-  depth: number;
-  /** Doors leading to neighboring rooms (RoomId list) */
-  doors: RoomId[];
-  /** Emoji-like icon used in the HUD */
-  icon: string;
-}
 
 export interface Project {
   title: string;

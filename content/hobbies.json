@@ -1,8 +1,8 @@
 [
-  { "name": "Fotografia", "description": "Cerco la luce nelle ore più tranquille della giornata.", "icon": "📷" },
-  { "name": "Cucina", "description": "Esperimenti culinari, soprattutto pasta e dolci.", "icon": "🍝" },
-  { "name": "Trekking", "description": "Montagne, sentieri e mappe topografiche.", "icon": "🥾" },
-  { "name": "Lettura", "description": "Sci-fi, saggi tecnici e narrativa contemporanea.", "icon": "📖" },
-  { "name": "Musica", "description": "Suono la chitarra (male) e ascolto di tutto (bene).", "icon": "🎸" },
-  { "name": "Giochi indie", "description": "Adoro pixel-art, roguelike e puzzle game.", "icon": "🎮" }
+  { "name": "Photography", "description": "Chasing the light in the quietest hours of the day.", "icon": "📷" },
+  { "name": "Cooking", "description": "Kitchen experiments, mostly pasta and desserts.", "icon": "🍝" },
+  { "name": "Hiking", "description": "Mountains, trails and topographic maps.", "icon": "🥾" },
+  { "name": "Reading", "description": "Sci-fi, technical essays and contemporary fiction.", "icon": "📖" },
+  { "name": "Music", "description": "I play the guitar (badly) and listen to everything (gladly).", "icon": "🎸" },
+  { "name": "Indie games", "description": "Pixel art, roguelikes and puzzle games.", "icon": "🎮" }
 ]
