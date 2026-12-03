@@ -64,7 +64,9 @@ export default function HomePage() {
                 </h3>
                 <p className="mt-4 text-mute">{featured.authors.join(', ')}</p>
                 <p className="mt-8 max-w-2xl text-lg leading-relaxed">{featured.abstract}</p>
-                <span className="link-u mt-8 inline-block text-[15px]">Read the paper →</span>
+                <span className="link-u mt-8 inline-block text-[15px]">
+                  {featured.pdf ? 'Read the paper →' : 'View details →'}
+                </span>
               </div>
             </Link>
           </Reveal>
